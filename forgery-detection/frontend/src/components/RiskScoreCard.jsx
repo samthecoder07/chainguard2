@@ -1,3 +1,4 @@
+import React from "react";
 import { downloadReportUrl } from "../services/api";
 
 export default function RiskScoreCard({ result }) {

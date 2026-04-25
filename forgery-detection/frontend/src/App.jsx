@@ -1,3 +1,4 @@
+import React from "react";
 import { useEffect, useState } from "react";
 import BatchResults from "./components/BatchResults";
 import ResultsDashboard from "./components/ResultsDashboard";

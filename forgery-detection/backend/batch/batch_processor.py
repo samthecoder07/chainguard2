@@ -7,18 +7,20 @@ from pipeline import RESULTS_DIR, STAGE_RUNNERS, finalize_analysis, load_saved_i
 from stages.stage04_image_hash import build_hash_registry, compute_region_hashes, run_from_hashes
 
 
-DATASET_DIR = Path(__file__).resolve().parents[2] / "dataset"
+DEFAULT_INPUT_DIR = Path(__file__).resolve().parents[2] / "batch_inputs"
 SUPPORTED_EXTENSIONS = {".pdf", ".jpg", ".jpeg", ".png"}
 NON_HASH_STAGE_RUNNERS = [(stage_key, runner) for stage_key, runner in STAGE_RUNNERS if stage_key != "stage_4_image_hashing"]
 
 
-def _dataset_files(dataset_dir: Path = DATASET_DIR) -> list[Path]:
-    return sorted(path for path in dataset_dir.rglob("*") if path.suffix.lower() in SUPPORTED_EXTENSIONS)
+def _batch_files(input_dir: Path) -> list[Path]:
+    if not input_dir.exists():
+        return []
+    return sorted(path for path in input_dir.rglob("*") if path.suffix.lower() in SUPPORTED_EXTENSIONS)
 
 
-def run_batch(dataset_dir: Path = DATASET_DIR) -> dict:
-    files = _dataset_files(dataset_dir)
-    print(f"[batch] starting dataset batch with {len(files)} files from {dataset_dir}", flush=True)
+def run_batch(input_dir: Path = DEFAULT_INPUT_DIR) -> dict:
+    files = _batch_files(input_dir)
+    print(f"[batch] starting folder batch with {len(files)} files from {input_dir}", flush=True)
     scratch_dir = RESULTS_DIR / "_batch_normalized_cache"
     scratch_dir.mkdir(parents=True, exist_ok=True)
     prepared = []
@@ -99,7 +101,7 @@ def run_batch(dataset_dir: Path = DATASET_DIR) -> dict:
     with open(RESULTS_DIR / "batch_summary.json", "w", encoding="utf-8") as handle:
         json.dump(summary, handle, indent=2)
     print(
-        f"[batch] completed dataset batch: processed={len(results)} failed={len(failures)} summary={RESULTS_DIR / 'batch_summary.json'}",
+        f"[batch] completed folder batch: processed={len(results)} failed={len(failures)} summary={RESULTS_DIR / 'batch_summary.json'}",
         flush=True,
     )
     return summary

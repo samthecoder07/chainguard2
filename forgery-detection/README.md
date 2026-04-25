@@ -26,8 +26,8 @@ PS3 - AB PM-JAY Auto-Adjudication Hackathon 2026
    `npm run dev`
 
 ## How To Run Batch Processing
-1. Ensure the dataset is placed under `dataset/`.
-2. Start the backend and call the dataset batch endpoint, or run the batch module directly:
+1. For web usage, upload files through the UI batch mode.
+2. For an optional local folder batch run, place files under `batch_inputs/` or pass a custom folder path:
    `cd backend`
    `python -c "from batch.batch_processor import run_batch; run_batch()"`
 
@@ -46,5 +46,5 @@ PS3 - AB PM-JAY Auto-Adjudication Hackathon 2026
 ## Folder Structure
 - `backend/`: FastAPI application, preprocessing, detection stages, scoring, reporting, storage, and batch processing
 - `frontend/`: React application for upload, review, and batch analysis workflows
-- `dataset/`: Government-provided claim document dataset
+- `batch_inputs/`: Optional local folder for offline batch runs
 - `backend/storage/results/`: Stored JSON results, annotated images, and generated reports

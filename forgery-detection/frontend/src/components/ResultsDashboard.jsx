@@ -1,3 +1,4 @@
+import React from "react";
 import BoundingBoxViewer from "./BoundingBoxViewer";
 import RiskScoreCard from "./RiskScoreCard";
 
